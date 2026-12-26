@@ -1082,6 +1082,55 @@ body.phone #startMenu:not(.events) .road13{bottom:var(--b)!important;top:auto!im
 .phone #arrows button{font-family:Arial,sans-serif}
 #offline15{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 9px);left:50%;transform:translateX(-50%);font:700 12px system-ui;text-align:center;color:#90ffe1;background:#0b111df5;box-shadow:0 2px 12px #0007;border-radius:8px;padding:8px 14px;z-index:120;pointer-events:none;max-width:40vw}
 body:has(#touchDrive:not([hidden])) #offline15{display:none}
+/* Corrida online */
+#clubShortcuts #toOnline svg{stroke:#ffca51}
+#clubShortcuts #toOnline.live{border-color:#6ef4a8;color:#baffd8}
+#online{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#080d1cd9;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#online[hidden],#online [hidden],#pauseMenu [hidden]{display:none!important}
+#online .box{width:min(740px,100%);max-height:100%;overflow:auto;background:linear-gradient(145deg,#0d1424f5,#141f33f0);border:1px solid #ffffff2e;border-radius:14px;padding:14px 18px;touch-action:pan-y}
+#online header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#online h2{margin:0;font:italic 900 26px/1 Race,sans-serif;letter-spacing:.02em}
+#online button{font:700 13px system-ui,Arial;color:#fff;background:#1c2840;border:1px solid #ffffff3d;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+#online button:focus-visible,#online input:focus-visible{outline:2px solid #ffca51;outline-offset:2px}
+#online button:disabled{opacity:.55;cursor:default}
+#online button.main{background:#ffca51;border-color:#ffca51;color:#0c1222;font:italic 900 20px Race,sans-serif}
+#online #onlineClose{min-width:44px;padding:0;font-size:20px}
+#online label,#online .cap{display:block;font:700 11px system-ui,Arial;color:#b9c6d8;margin-bottom:5px}
+#online input{width:100%;height:46px;box-sizing:border-box;font:700 17px system-ui,Arial;color:#fff;background:#070c18;border:1px solid #ffffff52;border-radius:8px;padding:0 12px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#online #onlineCode{letter-spacing:.24em;text-transform:uppercase}
+#online #onlineCode::placeholder{letter-spacing:.24em;color:#718097}
+#online .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#online .stack{display:flex;flex-direction:column;gap:8px}
+#online .pair{display:grid;grid-template-columns:1fr auto;gap:8px}
+#online .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#online .seg button{padding:0 6px}
+#online .seg button[aria-pressed=true]{background:#ffca51;color:#0c1222;border-color:#ffca51;opacity:1}
+#online .view{display:none}
+#online[data-view=entrada] .entrada,#online[data-view=sala] .sala,#online[data-view=resultado] .resultado{display:block}
+#online[data-view=espera]{background:none;align-items:flex-start;pointer-events:none}
+#online[data-view=espera] .box{width:auto;padding:10px 18px;margin-top:8px}
+#online[data-view=espera] .espera{display:block;font:700 14px system-ui,Arial}
+#online[data-view=espera] header,#online[data-view=resultado] #onlineClose{display:none}
+#online[data-view=resultado]{background:#080d1c99}
+#onlineNote{min-height:18px;margin:8px 0 0;font:600 13px/1.35 system-ui,Arial;color:#ffd98a}
+#onlineNote:empty,#online:is([data-view=espera],[data-view=resultado]) #onlineNote{display:none}
+#onlineRoomCode{font:900 34px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#ffca51;user-select:text;-webkit-user-select:text}
+#onlinePlayers,#onlineResults{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+#onlinePlayers li{display:grid;grid-template-columns:16px auto 1fr;align-items:center;gap:8px;background:#ffffff12;border-radius:7px;padding:7px 10px;font:14px system-ui,Arial}
+#onlinePlayers i{width:14px;height:14px;border-radius:50%;border:1px solid #ffffff90;box-sizing:border-box}
+#onlinePlayers small{color:#b9c6d8;font-size:12px;text-align:right}
+#onlinePlayers .free{opacity:.5}#onlinePlayers .free b{font-weight:400}
+#onlineResults li{display:grid;grid-template-columns:38px 1fr auto;column-gap:10px;align-items:baseline;background:#ffffff12;border-radius:7px;padding:7px 12px;font:15px system-ui,Arial}
+#onlineResults li.me{background:#ffca5130;box-shadow:inset 3px 0 #ffca51}
+#onlineResults strong{font:italic 900 22px/1 Race,sans-serif;color:#ffca51}
+#onlineResults span{font-variant-numeric:tabular-nums;font-weight:700}
+#onlineResults small{grid-column:2/4;text-align:right;color:#b9c6d8;font-size:12px}
+#onlineResultNote{font:13px system-ui,Arial;color:#b9c6d8;min-height:17px;margin:8px 0}
+.onlineTag{position:fixed;left:0;top:0;z-index:9;pointer-events:none;white-space:nowrap;font:700 12px system-ui,Arial;color:#fff;background:#0a1020c9;border-bottom:3px solid var(--c);border-radius:5px;padding:3px 7px}
+.onlineTag[hidden]{display:none}
+@media(max-height:420px){#online .box{padding:9px 14px}#online header{margin-bottom:6px}#online h2{font-size:22px}#onlineRoomCode{font-size:27px}#onlinePlayers li{padding:5px 10px;font-size:13px}#online .stack{gap:6px}#onlineNote{margin-top:5px}#onlineResults li{padding:5px 12px}}
+@media(max-width:560px){#online .cols{grid-template-columns:1fr}}
+@media(max-width:740px){.phone #clubShortcuts{gap:4px}.phone .top13 #clubShortcuts button{flex:auto;font-size:11px;white-space:nowrap}}
 </style>
 
 </head>
@@ -1103,7 +1152,7 @@ body:has(#touchDrive:not([hidden])) #offline15{display:none}
     </div>
     <div id="guide" hidden><svg viewBox="0 0 26 24"><path d="M5 23v-8q0-8 8-8h9m-6-6 6 6-6 6"/></svg><strong></strong><i></i><span></span><i></i><b></b></div>
     <div id="ghostHud" hidden></div>
-    <div id="duelHud" hidden><b id="duelPos">1º</b><span>de 2</span><strong id="duelGap">—</strong><small>vs. bot</small></div>
+    <div id="duelHud" hidden><b id="duelPos">1º</b><span id="duelOf">de 2</span><strong id="duelGap">—</strong><small id="duelVs">vs. bot</small></div>
     <div class="perf-badge panel" id="perfBadge">
       <span>FPS <b id="fpsVal">--</b></span>
       <span>RES <b id="resVal">--</b></span>
@@ -1244,6 +1293,7 @@ body:has(#touchDrive:not([hidden])) #offline15{display:none}
     <div id="clubShortcuts">
       <button id="toShop"><svg viewBox="0 0 26 24"><path d="M2 21V7L13 2l11 5v14M6 21V10h14v11M6 14h14M6 18h14"/></svg>Oficina</button>
       <button id="toArena"><svg viewBox="0 0 27 24"><path d="M3 21C16 16 3 13 14 8Q21 5 19 2M12 22C28 16 14 12 21 9Q26 6 25 3M4 7l4-4 4 4M8 3v9"/></svg>Arena de drift</button>
+      <button id="toOnline"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 17a5 5 0 0 1 6 0"/><circle cx="12" cy="20.5" r="1"/></svg><span id="onlineLabel">Online</span></button>
     </div>
     
     <div class="quick">
@@ -1328,6 +1378,36 @@ body:has(#touchDrive:not([hidden])) #offline15{display:none}
     <div class="status-bar" id="engineStatus">Preparando a pista…</div>
     <button class="btn" id="btnPlay" disabled>CARREGANDO</button>
     </div>
+  </div>
+</div>
+<div id="online" hidden role="dialog" aria-label="Corrida online" data-view="entrada">
+  <div class="box">
+    <header><h2>CORRIDA ONLINE</h2><button id="onlineClose" aria-label="Fechar">×</button></header>
+    <div class="view entrada">
+      <div class="cols">
+        <div class="stack"><div><label for="onlineName">Seu apelido</label><input id="onlineName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Piloto"></div>
+          <button class="main" id="onlineCreate">CRIAR SALA</button></div>
+        <div class="stack"><div><label for="onlineCode">Código do amigo</label><input id="onlineCode" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="ABCDE"></div>
+          <button id="onlineJoin">Entrar na sala</button></div>
+      </div>
+    </div>
+    <div class="view sala">
+      <div class="cols">
+        <div class="stack">
+          <div class="pair"><div><span class="cap">Código da sala</span><div id="onlineRoomCode"></div></div><button id="onlineInvite">Convidar</button></div>
+          <ul id="onlinePlayers"></ul>
+        </div>
+        <div class="stack">
+          <div><span class="cap">Pista</span><div class="seg" id="onlineMaps"><button data-v="circuit">Costa Dourada</button><button data-v="luna">Porto Luna</button></div></div>
+          <div><span class="cap">Voltas</span><div class="seg" id="onlineLaps"><button data-v="1">1</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
+          <button class="main" id="onlineGo">LARGAR</button>
+          <div class="seg"><button id="onlineCars">Trocar carro</button><button id="onlineLeave">Sair da sala</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="view espera" role="status">Esperando todos carregarem a pista…</div>
+    <div class="view resultado"><ol id="onlineResults"></ol><p id="onlineResultNote" role="status"></p><button class="main" id="onlineBack" style="width:100%">VOLTAR À SALA</button></div>
+    <p id="onlineNote" role="status"></p>
   </div>
 </div>
 <div id="photo13" hidden>
@@ -15125,6 +15205,11 @@ class HUDController {
       ctx.fillStyle='#84faff';ctx.strokeStyle='#133650';ctx.lineWidth=1.5;
       ctx.beginPath();ctx.arc(dot[0],dot[1],4.7,0,Math.PI*2);ctx.fill();ctx.stroke();
     }
+    for(const o of this.onlinePoses||[]){
+      const dot=toXY(o.x,o.z);
+      ctx.fillStyle=o.color;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.arc(dot[0],dot[1],4.9,0,Math.PI*2);ctx.fill();ctx.stroke();
+    }
     if(this.rivalPose) {
       const dot=toXY(this.rivalPose.x,this.rivalPose.z);
       ctx.fillStyle=this.rivalColor||'#ffb63e';ctx.strokeStyle='#0c0e18';ctx.lineWidth=1.6;
@@ -15260,10 +15345,12 @@ class HUDController {
       this.$('challengeLabel').textContent = session.targetLaps > 0 ? 'META' : 'CIRCUITO';
       if (duel) {
         this.$('challengeLabel').textContent = 'CORRIDA';
-        this.$('challengeText').textContent = 'Bot '+duel.levelName.toLowerCase()+' · '+duel.laps+(duel.laps>1?' voltas':' volta');
+        this.$('challengeText').textContent = (duel.online?'Online · ':'Bot '+duel.levelName.toLowerCase()+' · ')+duel.laps+(duel.laps>1?' voltas':' volta');
         const tag=duel.position+'º',gap=(duel.position===1?'+':'−')+duel.gap.toFixed(2).replace('.',',')+' s';
         this.$('duelPos').textContent=tag;
-        this.$('duelGap').textContent=duel.time<1.2?'':gap;
+        this.$('duelOf').textContent='de '+(duel.online?duel.cars:2);
+        this.$('duelVs').textContent=duel.online?duel.versus:'vs. bot';
+        this.$('duelGap').textContent=duel.time<1.2||(duel.online&&!duel.versus)?'':gap;
         this.$('duelHud').classList.toggle('lead',duel.position===1);
       } else if (session.targetLaps > 0) {
         this.$('challengeText').textContent = session.raceFinished ? (session.raceTotalMs<=session.targetTimeMs?'Desafio vencido':'Desafio encerrado')+' · '+formatLapTime(session.raceTotalMs)+' · Treino livre' : 'Complete ' + session.targetLaps + ' voltas em até ' + formatLapTime(session.targetTimeMs) + ' · Total: ' + formatLapTime(session.raceTotalMs);
@@ -16948,11 +17035,11 @@ class RenderMobile {
   }else return;
   tex.needsUpdate=true;
  }
- prepare(world,car,rival){
+ prepare(world,car,rival,others=[]){
   const e=this.engine;
   if(!world||!mobile15)return;
-  this.car=car;this.rival=rival;
-  for(const c of [car,rival])if(c)batchCar15(c);
+  this.car=car;this.rival=rival;this.others=others;
+  for(const c of [car,rival,...others])if(c)batchCar15(c);
   e.pov.rt.setSize(288,72);
   if(!e.pov.limited15){
    e.pov.limited15=true;
@@ -16979,7 +17066,7 @@ class RenderMobile {
   this.groups=this.batches.get(world)||[];
   this.sceneRoot=world.worldGroup;
   const cast=new Set();
-  for(const c of [car,rival])if(c)c.root.traverse(o=>{if(o.material===c.paintMat)cast.add(o)});
+  for(const c of [car,rival,...others])if(c)c.root.traverse(o=>{if(o.material===c.paintMat)cast.add(o)});
   const seen=new Set();
   e.scene.traverse(o=>{
    if(o.castShadow&&o.isMesh&&!cast.has(o))o.castShadow=false;
@@ -17003,7 +17090,7 @@ class RenderMobile {
   const e=this.engine,cam=e.camera;
   if(!mobile15||!this.car)return;
   e.scene.updateMatrixWorld();cam.updateMatrixWorld();
-  this.car.batch15?.update();this.rival?.batch15?.update();
+  this.car.batch15?.update();this.rival?.batch15?.update();for(const c of this.others)c.batch15?.update();
   const inv=this.mat;
   if(this.groups.length){
    inv.copy(this.sceneRoot.matrixWorld).invert();
@@ -17301,7 +17388,7 @@ class TouchControls {
   $('arenaTip').textContent='Vire e segure DRIFT. Emende manobras em até 1,8 s. Bater cancela os pontos pendentes.';
   $('pausePhoto').textContent='FOTO';$('pauseReplay').textContent='REPLAY';$('openPhoto').title='Modo foto';
   $('leave13').textContent=$('replayBack').textContent='Voltar';
-  $('btnBackToTitle').textContent='Menu';$('btnPauseSettings').textContent='Ajustes';
+  $('btnPauseSettings').textContent='Ajustes';
   $('shopView').querySelector('span').textContent='Use dois dedos para aproximar';
   $('photo13').querySelector('small').textContent='Arraste para girar · Use dois dedos para aproximar';
   $("cameraPresetButtons").previousElementSibling.textContent="Câmera · selecione a visão preferida";
@@ -17423,6 +17510,364 @@ class TouchControls {
   this.buttons.forEach(b=>b.classList.remove('pressed'));
  }
 }
+// ==================== src/online/Online.js ====================
+// Corrida online entre amigos. Cada aparelho simula só o próprio carro e envia
+// a pose 15 vezes por segundo. Os outros carros aparecem com um pequeno atraso
+// para o movimento ficar contínuo, e não há batida entre jogadores.
+// Endereço do servidor na Cloudflare. No próprio workers.dev ele é o do site.
+const ONLINE_SERVER='';
+const ONLINE_LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ONLINE_KEY='horizon_sunset_online_nome';
+const ONLINE_POSE=40, ONLINE_DELAY=110;
+const ONLINE_ERRORS={
+  inexistente:'Sala não encontrada. Confira o código com quem criou.',
+  cheia:'Esta sala já tem 4 jogadores.',
+  excesso:'A conexão foi encerrada por excesso de mensagens.'
+};
+const paintHex=id=>'#'+(PAINT_FINISHES.find(p=>p.id===id)||PAINT_FINISHES[0]).color.toString(16).padStart(6,'0');
+function onlineServer(){
+  if(/\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))return location.origin;
+  return ONLINE_SERVER;
+}
+
+// Um carro de outro jogador: guarda as poses recebidas e mostra a do instante certo.
+class OnlineRival {
+  constructor(player,car,spot,total){
+    Object.assign(this,{id:player.id,nome:player.nome,color:paintHex(player.cor),car,total});
+    const base=new VehiclePhysics();
+    base.setModel(player.carro,player.roda);base.reset(spot);
+    this.tel=Object.assign({},base.getTelemetry(),{wheelAngles:[0,0,0,0],wheelSteer:[0,0]});
+    this.list=[];this.offset=null;this.seen=0;this.gone=false;this.finish=0;
+    car.root.visible=true;car.updateFromTelemetry(this.tel);
+  }
+  receive(v,clock){
+    const p={ts:v.getUint32(4),flags:v.getUint8(1),rpm:v.getUint8(2)/255,throttle:v.getUint8(3)/255,
+      x:v.getFloat32(8),y:v.getFloat32(12),z:v.getFloat32(16),total:v.getFloat32(20),
+      yaw:v.getInt16(24)*1e-4,pitch:v.getInt16(26)*1e-4,roll:v.getInt16(28)*1e-4,steer:v.getInt16(30)*1e-4,
+      speed:v.getInt16(32)*.01,heave:v.getInt16(34)*1e-4,air:v.getUint8(36)/255,boost:v.getUint8(37)/255,drift:v.getInt16(38)*.01};
+    if(![p.x,p.y,p.z,p.total].every(Number.isFinite)||Math.abs(p.x)+Math.abs(p.z)>2e4||Math.abs(p.y)>500)return;
+    const last=this.list[this.list.length-1];
+    if(last&&p.ts<=last.ts)return;
+    // O menor atraso visto acerta os relógios. A subida lenta acompanha a rede.
+    const d=clock-p.ts;
+    this.offset=this.offset===null||d<this.offset?d:this.offset+(d-this.offset)*.02;
+    this.list.push(p);if(this.list.length>24)this.list.shift();
+    this.seen=performance.now();
+  }
+  update(dt,clock){
+    const a=this.list,t=this.tel;
+    const live=!this.gone&&!this.finish&&(!a.length||performance.now()-this.seen<3000);
+    this.car.root.visible=live;
+    if(!live)return;
+    if(a.length){
+      const at=clock-this.offset-ONLINE_DELAY;
+      let i=a.length-1;while(i>0&&a[i].ts>at)i--;
+      const p=a[i],q=a[i+1]||p,span=q.ts-p.ts;
+      const f=span?Math.min(1,Math.max(0,(at-p.ts)/span)):0,mix=k=>p[k]+(q[k]-p[k])*f;
+      for(const k of ['x','y','z','pitch','roll','heave'])t[k]=mix(k);
+      t.yaw=p.yaw+wrapAngleDiff(q.yaw,p.yaw)*f;
+      const v=mix('speed');
+      if(q===p){
+        // Pacote atrasado: segue reto por um instante em vez de congelar.
+        const ahead=Math.min(.3,Math.max(0,(at-p.ts)/1000))*v;
+        t.x-=Math.sin(t.yaw)*ahead;t.z-=Math.cos(t.yaw)*ahead;
+      }
+      this.total=mix('total');
+      t.vLong=v;t.speedMs=Math.abs(v);t.speedKmh=t.speedMs*3.6;
+      t.vx=-Math.sin(t.yaw)*v;t.vz=-Math.cos(t.yaw)*v;
+      t.frontWheelAngle=t.steeringInput=mix('steer');t.wheelSteer[0]=t.wheelSteer[1]=t.frontWheelAngle;
+      t.rpmNorm=mix('rpm');t.rpm=t.rpmNorm*MAX_RPM;t.throttle=p.throttle;
+      t.brake=t.brakeLights=p.flags&1?1:0;t.isDrifting=!!(p.flags&2);t.reverseLights=p.flags&4?1:0;
+      t.driftAngle=p.drift;t.airbrakeDeploy=mix('air');t.boostLevel=p.boost;t.boostTime+=dt;
+      const spin=v*dt/.34;
+      for(let w=0;w<4;w++)t.wheelAngles[w]=(t.wheelAngles[w]+spin)%(Math.PI*2);
+      t.wheelRotation+=spin;t.wheelRotationRear+=spin;t.totalMeters+=Math.abs(v)*dt;
+    }
+    this.car.updateFromTelemetry(t);
+  }
+}
+
+// Contagem de voltas e posições. Tem os mesmos campos que o HUD lê no duelo.
+class OnlineRace {
+  constructor(world,player,msg,me){
+    Object.assign(this,{world,player,msg,me,laps:msg.voltas,online:true,rivals:[],goAt:0,time:0,position:1,gap:0,versus:'',last:null,lapTimes:[],lapStart:0,finish:0});
+    const slot=Math.max(0,msg.grid.indexOf(me)),spot=this.spot(slot);
+    player.reset(spot);this.total=spot.total;
+  }
+  // As oito vagas já pintadas atrás da linha de largada.
+  spot(slot){
+    const w=this.world,n=w.samples.length,back=10.9+8.5*slot,side=slot%2?3.4:-3.4;
+    const s=w.samples[(w.startIndex-Math.round(back*n/w.totalLength)+n)%n];
+    return {x:s.x+s.rx*side,y:s.y,z:s.z+s.rz*side,yaw:s.yaw,total:-back/w.totalLength};
+  }
+  get clock(){return this.goAt?performance.now()-this.goAt:0}
+  get running(){return this.goAt>0&&this.clock>=0&&!this.finish}
+  get playerLap(){return Math.max(1,Math.min(this.laps,Math.floor(this.total)+1))}
+  get cars(){return this.rivals.filter(r=>!r.gone).length+1}
+  // O tempo é o do relógio. Pausar não para a corrida dos outros.
+  step(dt,point,late){
+    if(this.last===null)this.last=point.progress;
+    let delta=point.progress-this.last;
+    if(delta>.5)delta--;if(delta<-.5)delta++;
+    this.last=point.progress;
+    const before=this.total,lap=this.lapTimes.length+1;
+    this.total+=delta;
+    if(before<lap&&this.total>=lap){
+      const at=this.clock-late*1000-dt*1000*(this.total-lap)/Math.max(1e-9,delta);
+      this.lapTimes.push(at-this.lapStart);this.lapStart=at;
+      if(lap>=this.laps){this.finish=at;return true}
+    }
+    return false;
+  }
+  frame(dt,t){
+    this.time=this.clock/1000;
+    let ahead=null,behind=null,place=1,near=null;
+    for(const r of this.rivals){
+      r.update(dt,this.clock);
+      if(r.gone)continue;
+      if(r.finish){place++;continue}
+      const d=(r.total-this.total)*this.world.totalLength;
+      if(d>0){place++;if(!ahead||d<ahead.d)ahead={d,r}}
+      else if(!behind||d>behind.d)behind={d,r};
+      if(r.car.root.visible){
+        const m=Math.hypot(r.tel.x-t.x,r.tel.z-t.z);
+        if(!near||m<near.m)near={m,r};
+      }
+    }
+    this.position=place;this.near=near;
+    const ref=place===1?behind:ahead;
+    this.versus=ref?ref.r.nome:'';
+    this.gap=ref?Math.abs(ref.d)/Math.max(8,place===1?ref.r.tel.speedMs:t.speedMs):0;
+  }
+  hide(){for(const r of this.rivals)r.car.root.visible=false}
+}
+
+class Online {
+  constructor(api){
+    Object.assign(this,api);
+    this.room=null;this.me=0;this.view='entrada';this.open=false;this.sent=0;this.results=null;this.note='';
+    this.packet=new DataView(new ArrayBuffer(ONLINE_POSE));
+    this.tags=Array.from({length:3},()=>{const e=document.createElement('div');e.className='onlineTag';e.hidden=true;document.body.append(e);return e});
+    this.point=new THREE.Vector3();
+    const $=this.$,on=(id,f)=>{$(id).onclick=()=>{this.audio.unlock();this.audio.playUiClick();f()}};
+    on('toOnline',()=>this.show());
+    on('onlineClose',()=>this.hide());
+    on('onlineCreate',()=>this.enter(true));
+    on('onlineJoin',()=>this.enter(false));
+    on('onlineInvite',()=>this.invite());
+    on('onlineCars',()=>this.hide());
+    on('onlineLeave',()=>this.leave());
+    on('onlineGo',()=>this.send({t:'largar'}));
+    on('onlineBack',()=>{this.results=null;this.finished();this.show()});
+    for(const b of $('onlineMaps').children)b.onclick=()=>{this.audio.playUiClick();this.send({t:'ajuste',mapa:b.dataset.v})};
+    for(const b of $('onlineLaps').children)b.onclick=()=>{this.audio.playUiClick();this.send({t:'ajuste',voltas:+b.dataset.v})};
+    const code=$('onlineCode'),name=$('onlineName');
+    code.oninput=()=>{code.value=code.value.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,5)};
+    code.onkeydown=e=>{if(e.key==='Enter'){code.blur();$('onlineJoin').click()}};
+    let saved='';try{saved=localStorage.getItem(ONLINE_KEY)||''}catch{}
+    name.value=saved;
+    name.onchange=()=>{name.value=clubName(name.value);try{localStorage.setItem(ONLINE_KEY,name.value)}catch{}};
+    for(const el of [code,name])for(const k of ['keydown','keyup'])el.addEventListener(k,e=>e.stopPropagation());
+    const opt={signal:this.signal};
+    window.addEventListener('keydown',e=>{
+      if(e.code==='Escape'&&this.open&&this.state()==='menu'){e.stopImmediatePropagation();this.hide()}
+    },{capture:true,...opt});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.probe()},opt);
+    this.timer=setInterval(()=>this.ping(),20000);
+    this.signal.addEventListener('abort',()=>{clearInterval(this.timer);this.drop()});
+    const invited=(new URLSearchParams(location.search).get('sala')||'').toUpperCase();
+    if(/^[A-Z2-9]{5}$/.test(invited)){code.value=invited;this.note='Você foi convidado. Escreva seu apelido e toque em Entrar.';this.show()}
+    this.paint();
+  }
+
+  // ---- conexão
+  profile(){
+    const s=this.settings;
+    return {nome:clubName(this.$('onlineName').value),carro:modelFor(s.get('modelId')).id,cor:s.get('paintFinish'),roda:tuneId(s.get('wheelId'))};
+  }
+  enter(create,tries=0){
+    const server=onlineServer(),$=this.$;
+    if(this.socket)return;
+    $('onlineName').onchange();
+    if(!server)return this.say('O online ainda não foi ligado neste endereço.');
+    if(navigator.onLine===false)return this.say('Sem internet. Conecte e tente de novo.');
+    let code=$('onlineCode').value;
+    if(create){
+      const r=crypto.getRandomValues(new Uint8Array(5));
+      code=Array.from(r,n=>ONLINE_LETTERS[n%32]).join('');
+    }else if(code.length!==5)return this.say('O código tem 5 letras ou números.');
+    this.say('Conectando…');
+    const ws=this.socket=new WebSocket(server.replace(/^http/,'ws')+'/sala/'+code);
+    ws.binaryType='arraybuffer';
+    const wait=setTimeout(()=>{if(this.socket===ws&&!this.me)this.drop('O servidor não respondeu. Tente de novo.')},10000);
+    ws.onopen=()=>this.send({t:'oi',criar:create,...this.profile()});
+    ws.onmessage=e=>{
+      if(this.socket!==ws)return;
+      this.heard=performance.now();
+      if(typeof e.data!=='string'){
+        const v=new DataView(e.data);
+        if(v.byteLength===ONLINE_POSE&&this.race)this.race.rivals.find(r=>r.id===v.getUint8(0))?.receive(v,this.race.clock);
+        return;
+      }
+      if(e.data==='pong')return;
+      const m=JSON.parse(e.data);
+      if(m.t==='erro'){
+        clearTimeout(wait);
+        this.drop(ONLINE_ERRORS[m.motivo]||'Não foi possível entrar.');
+        if(m.motivo==='ocupada'&&tries<4)this.enter(true,tries+1);
+        return;
+      }
+      if(m.t==='bemvindo'){clearTimeout(wait);this.me=m.id;this.code=code;this.note=''}
+      this.handle(m);
+    };
+    ws.onclose=()=>{clearTimeout(wait);if(this.socket===ws)this.drop(this.me?'A conexão caiu. Entre de novo com o código.':'Não foi possível conectar.')};
+  }
+  send(m){if(this.socket?.readyState===1)this.socket.send(JSON.stringify(m))}
+  ping(){
+    if(this.socket?.readyState!==1)return;
+    if(this.me&&performance.now()-this.heard>50000)return this.drop('A conexão caiu. Entre de novo com o código.');
+    this.socket.send('ping');
+  }
+  // Ao voltar para o jogo, confere se a conexão sobreviveu.
+  probe(){
+    if(!this.me||this.socket?.readyState!==1)return;
+    const ws=this.socket,at=performance.now();ws.send('ping');
+    setTimeout(()=>{if(this.socket===ws&&this.heard<at&&!document.hidden)this.drop('A conexão caiu. Entre de novo com o código.')},5000);
+  }
+  drop(note=''){
+    const ws=this.socket,race=this.race,was=this.me;
+    this.socket=null;this.me=0;this.room=null;
+    if(ws){ws.onclose=ws.onmessage=ws.onopen=null;try{ws.close()}catch{}}
+    if(was&&this.code)this.$('onlineCode').value=this.code;
+    if(race){
+      for(const r of race.rivals)r.gone=true;
+      if(!race.goAt){this.open=true;this.finished();}
+      else if(!race.finish&&note)this.toast('CONEXÃO PERDIDA. VOCÊ SEGUE SOZINHO');
+      else if(race.finish)this.results=this.results||this.own();
+    }
+    this.say(note);
+  }
+  leave(){this.drop();this.code=''}
+
+  handle(m){
+    if(m.t==='sala'){
+      this.room=m;
+      if(this.race)for(const r of this.race.rivals)if(!m.jogadores.some(p=>p.id===r.id))r.gone=true;
+    }else if(m.t==='aviso')this.note='Espere pelo menos mais um jogador entrar.';
+    else if(m.t==='preparar'){this.note='';this.results=null;this.start(m)}
+    else if(m.t==='largada'&&this.race?.msg.corrida===m.corrida){this.race.goAt=performance.now()+3000;this.green()}
+    else if(m.t==='chegadas'||m.t==='fim'){
+      const race=this.race;
+      if(race){
+        for(const c of m.lista){
+          const r=race.rivals.find(r=>r.id===c.id);if(!r)continue;
+          if(c.ms&&!r.finish){r.finish=c.ms;if(!race.finish)this.toast(r.nome.toUpperCase()+' CHEGOU')}
+          else if(!c.ms&&!r.gone){r.gone=true;if(!race.finish&&m.t!=='fim')this.toast(r.nome.toUpperCase()+' SAIU DA CORRIDA')}
+        }
+        this.results={fim:m.t==='fim',lista:m.lista};
+        if(m.t==='fim'&&!race.finish){race.finish=-1;this.arrive()}
+      }
+    }
+    if(this.room)this.paint();
+  }
+  own(){
+    const r=this.race;
+    return {fim:true,lista:[{id:this.me||-1,nome:clubName(this.$('onlineName').value),ms:r.finish>0?Math.round(r.finish):0,melhor:r.lapTimes.length?Math.round(Math.min(...r.lapTimes)):0}]};
+  }
+  // Chamado pelo jogo quando este jogador cruza a linha.
+  crossed(){
+    const r=this.race;
+    if(this.me)this.send({t:'chegada',corrida:r.msg.corrida,ms:r.finish,melhor:Math.min(...r.lapTimes)});
+    else this.results=this.own();
+    this.paint();
+  }
+  quit(){this.send({t:'desisti'});this.results=null}
+
+  pose(now,t){
+    const r=this.race;
+    if(!r?.running||this.socket?.readyState!==1)return;
+    const every=t.speedMs<.3?500:1000/15;
+    if(now-this.sent<every-2)return;
+    this.sent=now;
+    const v=this.packet,i16=(at,n)=>v.setInt16(at,Math.max(-32767,Math.min(32767,Math.round(n)))),u8=(at,n)=>v.setUint8(at,Math.max(0,Math.min(255,Math.round(n*255))));
+    v.setUint8(1,(t.brakeLights>.3?1:0)|(t.isDrifting?2:0)|(t.driveMode==='R'?4:0));
+    u8(2,t.rpmNorm);u8(3,t.throttle);v.setUint32(4,r.clock);
+    v.setFloat32(8,t.x);v.setFloat32(12,t.y);v.setFloat32(16,t.z);v.setFloat32(20,r.total);
+    i16(24,Math.atan2(Math.sin(t.yaw),Math.cos(t.yaw))*1e4);i16(26,(t.groundPitch+t.pitch)*1e4);i16(28,(t.groundRoll+t.roll)*1e4);
+    i16(30,t.frontWheelAngle*1e4);i16(32,t.vLong*100);i16(34,t.heave*1e4);u8(36,t.airbrakeDeploy||0);u8(37,t.boostLevel||0);i16(38,t.driftAngle*100);
+    this.socket.send(v.buffer);
+  }
+  // Nomes sobre os carros.
+  labels(camera){
+    const list=this.race&&camera?this.race.rivals:[];
+    if(list.length)camera.updateMatrixWorld();
+    this.tags.forEach((el,i)=>{
+      const r=list[i];let on=!!r&&r.car.root.visible;
+      if(on){
+        const a=this.point.copy(r.car.root.position),d=a.distanceTo(camera.position);
+        a.y+=1.75;a.project(camera);
+        on=d>3&&d<260&&a.z>0&&a.z<1&&Math.abs(a.x)<.96&&Math.abs(a.y)<.9;
+        if(on){
+          const text=r.nome+(d>25?'  '+Math.round(d)+' m':'');
+          if(el.textContent!==text)el.textContent=text;
+          el.style.setProperty('--c',r.color);
+          el.style.transform='translate('+((a.x*.5+.5)*innerWidth).toFixed(1)+'px,'+((.5-a.y*.5)*innerHeight).toFixed(1)+'px) translate(-50%,-100%)';
+        }
+      }
+      if(el.hidden===on)el.hidden=!on;
+    });
+  }
+
+  // ---- telas
+  show(){this.open=true;this.paint()}
+  hide(){this.open=false;this.paint()}
+  say(note){this.note=note;this.paint()}
+  async invite(){
+    const url=location.origin+location.pathname+'?sala='+this.code,text='Corre comigo no Horizon Sunset Run! Sala '+this.code;
+    if(navigator.share){try{await navigator.share({title:'Horizon Sunset Run',text,url});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(text+' '+url);this.say('Convite copiado. Cole na conversa com seus amigos.')}
+    catch{this.say('Passe o código '+this.code+' para seus amigos.')}
+  }
+  paint(){
+    const $=this.$,state=this.state(),wait=state==='espera',room=this.room,race=this.race;
+    const view=wait?(race?.finish?'resultado':'espera'):room?'sala':'entrada';
+    $('online').hidden=!(wait||(this.open&&state==='menu'));
+    $('online').dataset.view=view;
+    $('onlineLabel').textContent=room?'Sala '+this.code:'Online';
+    $('toOnline').classList.toggle('live',!!room);
+    $('onlineNote').textContent=this.note;
+    for(const id of ['onlineCreate','onlineJoin'])$(id).disabled=!!this.socket;
+    if(view==='sala'){
+      const owner=room.dono===this.me,busy=room.fase!=='sala',boss=room.jogadores.find(p=>p.id===room.dono);
+      $('onlineRoomCode').textContent=this.code;
+      $('onlinePlayers').replaceChildren(...Array.from({length:4},(_,i)=>{
+        const p=room.jogadores[i],li=document.createElement('li'),dot=document.createElement('i'),b=document.createElement('b'),s=document.createElement('small');
+        li.className=p?'':'free';dot.style.background=p?paintHex(p.cor):'';
+        b.textContent=p?p.nome+(p.id===this.me?' (você)':''):'Vaga livre';
+        s.textContent=p?modelFor(p.carro).name+(p.correndo?' · correndo':p.id===room.dono?' · dono da sala':''):'';
+        li.append(dot,b,s);return li;
+      }));
+      for(const [id,v] of [['onlineMaps',room.mapa],['onlineLaps',String(room.voltas)]])for(const b of $(id).children){
+        b.setAttribute('aria-pressed',b.dataset.v===v);b.disabled=!owner||busy;
+      }
+      const go=$('onlineGo');
+      go.disabled=!owner||busy||room.jogadores.length<2;
+      go.textContent=busy?'CORRIDA EM ANDAMENTO':!owner?'ESPERANDO '+(boss?.nome||'O DONO').toUpperCase():room.jogadores.length<2?'ESPERANDO AMIGOS':'LARGAR';
+    }
+    if(view==='resultado'){
+      const res=this.results||this.own(),list=[...res.lista];
+      $('onlineResults').replaceChildren(...list.map((c,i)=>{
+        const li=document.createElement('li'),n=document.createElement('strong'),b=document.createElement('b'),t=document.createElement('span'),s=document.createElement('small');
+        li.classList.toggle('me',c.id===(this.me||-1));
+        n.textContent=c.ms?(i+1)+'º':'–';b.textContent=c.nome;
+        t.textContent=c.ms?formatLapTime(c.ms):'Não terminou';s.textContent=c.ms?'melhor volta '+formatLapTime(c.melhor):'';
+        li.append(n,b,t,s);return li;
+      }));
+      $('onlineResultNote').textContent=res.fim||!this.me?'':'Esperando os outros cruzarem a linha. Eles têm até 1 minuto após o primeiro.';
+      $('onlineBack').textContent=room?'VOLTAR À SALA':'MENU';
+    }
+  }
+}
 // ==================== src/main.js ====================
 /**
  * HORIZON: Sunset Run (V12) — Orquestração Principal (Rodovia Costeira + Circuito Costa Dourada)
@@ -17454,6 +17899,7 @@ function startHorizonV11() {
         session.flushSave();input.clearKeys();audio.setBackgroundSuspended(true);
         $('settingsMenu').style.display='none';overlay.clear();
         if(club.mode)club.leave();
+        if(race){online.quit();endOnline();}
         setState('menu');showLoading(true);
         setStatus('Contexto WebGL temporariamente perdido. Aguardando restauração...', 'error');
       } else {
@@ -17515,22 +17961,76 @@ function startHorizonV11() {
       duel=rival=null;hud.rivalPose=null;
       $('duelHud').hidden=true;audio.updateRival(null);
     }
+    // No celular os outros carros usam a versão leve do modelo.
+    function makeRival(id,paint){
+      if(!mobile15||id==='formula'||id==='boost')return makePlayer(textures,id,paint);
+      const m=modelFor(id),other=new m.type(textures,paint,true);
+      other.modelId=id;other.pilot=new RacingPilot(other);
+      const base=other.updateFromTelemetry.bind(other);
+      other.updateFromTelemetry=t=>{
+        base(t);other.pilot.update(t);
+        if(t.wheelAngles)other.wheelSpins.forEach((w,i)=>w.rotation.x=-t.wheelAngles[i]);
+        if(t.wheelSteer)other.frontSteerPivots.forEach((w,i)=>w.rotation.y=t.wheelSteer[i]);
+      };
+      return other;
+    }
+    let race=null;
+    const guests=new Map();
+    // Prepara a pista e os carros. A contagem começa quando todos carregarem.
+    function startOnline(msg){
+      if(state==='photo')studio.close();
+      if(state==='replay')replay.close();
+      if(club.mode)club.leave();
+      $('settingsMenu').style.display='none';overlay.clear();session.flushSave();
+      endOnline();setState('menu');loadMap(msg.mapa);
+      race=online.race=new OnlineRace(activeWorld,physics,msg,online.me);
+      session.reset('circuit','race');
+      const used=new Set();
+      msg.grid.forEach((id,slot)=>{
+        const p=online.room?.jogadores.find(p=>p.id===id);
+        if(id===online.me||!p)return;
+        const model=modelFor(p.carro).id,paint=PAINT_FINISHES.some(f=>f.id===p.cor)?p.cor:'rosso_horizon';
+        let n=0;while(used.has(model+n))n++;
+        const key=model+n;used.add(key);
+        if(!guests.has(key))guests.set(key,makeRival(model,paint));
+        const c=guests.get(key),spot=race.spot(slot);
+        c.setPaintFinish(paint);c.setWheels(tuneId(p.roda));
+        engine.scene.add(c.root);
+        race.rivals.push(new OnlineRival(p,c,spot,spot.total));
+      });
+      for(const [key,c] of guests)if(!used.has(key)){c.root.removeFromParent();c.dispose();guests.delete(key);}
+      if(shadow)shadow.show(null);
+      accumulator=0;previous.yaw=undefined;
+      car.updateFromTelemetry(physics.getTelemetry());
+      chaseCam.snapToCar(physics.getTelemetry());
+      prepare();setState('espera');
+    }
+    function greenOnline(){
+      if(state!=='espera')return;
+      overlay.start(activeWorld,audio);setState('countdown');
+    }
+    function endOnline(){
+      if(race)race.hide();
+      race=online.race=null;hud.onlinePoses=null;online.labels(null);
+      $('duelHud').hidden=true;
+    }
+    // Fim para este jogador: a tela de resultado cobre a pista.
+    function arriveOnline(){
+      if($('settingsMenu').style.display==='flex')$('settingsMenu').style.display='none';
+      overlay.clear();session.flushSave();setState('espera');online.labels(null);
+    }
+    function closeOnline(){
+      endOnline();loadMap(settings.get('selectedMap'));setState('menu');
+    }
+    function hearNearest(t){
+      if(race.near)hearRival(t,race.near.r.tel);else audio.updateRival(null);
+    }
     function dressRival(){
       const id=physics.modelId,paint=rivalPaint(settings.get('paintFinish'));
       if(rival)rival.root.visible=false;
       rival=rivals.get(id);
       if(!rival){
-        if(mobile15&&id!=='formula'&&id!=='boost'){
-          const m=modelFor(id);
-          rival=new m.type(textures,paint,true);rival.modelId=id;
-          rival.pilot=new RacingPilot(rival);
-          const other=rival,base=other.updateFromTelemetry.bind(other);
-          other.updateFromTelemetry=t=>{
-            base(t);other.pilot.update(t);
-            if(t.wheelAngles)other.wheelSpins.forEach((w,i)=>w.rotation.x=-t.wheelAngles[i]);
-            if(t.wheelSteer)other.frontSteerPivots.forEach((w,i)=>w.rotation.y=t.wheelSteer[i]);
-          };
-        }else rival=makePlayer(textures,id,paint);
+        rival=makeRival(id,paint);
         rivals.set(id,rival);
       }
       rival.setPaintFinish(paint);rival.setWheels(tuneId(settings.get('wheelId')));
@@ -17570,7 +18070,7 @@ function startHorizonV11() {
       setStatus(on?'Preparando a pista…':(mobile15?'Tudo pronto':'Na pista, pressione 1 para entrar e sair do cockpit.'),on?'':'ready');
     }
     function prepare(){
-      engine.mobile?.prepare(activeWorld,car,rival);
+      engine.mobile?.prepare(activeWorld,car,rival,race?race.rivals.map(r=>r.car):[]);
       engine.prepare();frames=0;
       engine.total15=engine.warmup.queue.length;
       engine.mirrorJob=settings.get('gloss')&&!mobile15&&settings.get('quality')!=='low'?new ShaderWarmup(engine,engine.scene,engine.camera,gloss.rt,8):null;
@@ -17625,7 +18125,7 @@ function startHorizonV11() {
     });
     function enterClub(id){
       const onTrack=state==='playing';
-      if(!onTrack&&state!=='menu')return;
+      if(race||(!onTrack&&state!=='menu'))return;
       returnLane=onTrack&&!duel&&Math.abs(physics.x-200)>8?Math.sign(physics.x-200):0;
       audio.unlock();audio.playUiClick();
       if(!onTrack&&activeMapId!=='circuit')loadMap('circuit');
@@ -17900,7 +18400,9 @@ function startHorizonV11() {
       else if(mobile15){document.body.classList.toggle('clean13',!!settings.get('hidePanel'));debug=!!settings.get('telemetry');$('diagnostics').hidden=!debug}
       if(mobile15){$('reset15').disabled=$('reverse15').disabled=overlay.remaining>0;$('guide15').hidden=activeMapId!=='circuit'}
       $('replay13').hidden=next!=='replay';
-      $('pauseReplay').hidden=$('finishReplay').hidden=!replay.available;
+      $('pauseReplay').hidden=$('finishReplay').hidden=!replay.available||!!race;
+      $('btnRestart').hidden=$('pausePhoto').hidden=!!race;
+      $('btnBackToTitle').textContent=race?'Sair da corrida':mobile15?'Menu':'TROCAR MAPA / MENU INICIAL';
       if(next!=='playing'){$('radar13').hidden=true;$('rival13').hidden=true}
       $('photo13').hidden=next!=='photo';
       if(next!=='menu')$('helpBox').style.display='none';
@@ -17928,7 +18430,9 @@ function startHorizonV11() {
       if (next !== 'playing') $('speedVignette').style.opacity = '0';
       if (next === 'paused') {
         session.flushSave();
-        if (duel) {
+        if (race) {
+          $('pauseSummary').textContent='A corrida continua para os outros. O seu tempo também.';
+        } else if (duel) {
           $('pauseSummary').textContent=activeWorld.title+' · Corrida contra o bot '+duel.levelName.toLowerCase()+' · Volta '+duel.playerLap+' de '+duel.laps+' · '+duel.position+'º lugar';
         } else if (activeMapId === 'circuit') {
           $('pauseSummary').textContent =
@@ -17941,6 +18445,7 @@ function startHorizonV11() {
         }
         input.clearKeys();
       }
+      online?.paint();
     }
 
     function openSettings(returnTo) {
@@ -17984,6 +18489,7 @@ function startHorizonV11() {
     }
     function resumeRun() {setState(overlay.remaining>0?'countdown':'playing');}
     function restartRun() {
+      if(race)return;
       session.flushSave();
       loadMap(activeWorld.night?'luna':activeMapId);
       launch();
@@ -18026,7 +18532,7 @@ function startHorizonV11() {
     $('ghostToggle').onclick = () => {audio.playUiClick();settings.update({ghostEnabled:!settings.get('ghostEnabled')});};
     $('btnResume').onclick = () => { audio.unlock(); audio.playUiClick(); resumeRun(); };
     $('btnRestart').onclick = () => { audio.unlock(); audio.playUiClick(); restartRun(); };
-    $('btnBackToTitle').onclick = () => { audio.playUiClick(); session.flushSave(); loadMap(settings.get('selectedMap')); setState('menu'); };
+    $('btnBackToTitle').onclick = () => { audio.playUiClick(); session.flushSave(); if(race){online.quit();online.open=true;closeOnline();return;} loadMap(settings.get('selectedMap')); setState('menu'); };
     $('btnStartSettings').onclick = () => openSettings('menu');
     $('btnPauseSettings').onclick = () => openSettings('paused');
     $('btnCloseSettings').onclick = closeSettings;
@@ -18150,11 +18656,12 @@ function startHorizonV11() {
         previous.yaw=undefined; accumulator=0; input.clearKeys();
         particles.wheels.forEach(w=>{w.drawing=w.valid=false;w.emitter=0;});
         hud.showToast('CARRO REPOSICIONADO');
-        if(activeMapId==='circuit'&&!duel)launch();
+        if(activeMapId==='circuit'&&!duel&&!race)launch();
       }
     };
     const keysUI=e=>{
       if(e.code==='F2'||e.code==='F3')e.preventDefault();
+      if(race&&(e.code==='F2'||e.code==='F3'))return;
       if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;
       if(e.code==='F3'){
         if(state==='replay')replay.close();
@@ -18179,7 +18686,7 @@ function startHorizonV11() {
       if(e.code==='KeyE')actions.gate();
       if(e.code==='KeyF')actions.reset();
       if(e.code==='KeyT'&&state==='playing')actions.telemetry();
-      if(e.code==='Enter'&&state==='menu'&&$('settingsMenu').style.display!=='flex'&&document.activeElement===document.body) startSelectedSession();
+      if(e.code==='Enter'&&state==='menu'&&$('settingsMenu').style.display!=='flex'&&document.activeElement===document.body&&$('online').hidden) startSelectedSession();
     };
     const loseFocus=()=>{if(state==='club'&&club.drive)club.pause();if(state==='playing'||state==='countdown') setState('paused');};
     window.addEventListener('blur',loseFocus);
@@ -18197,6 +18704,11 @@ function startHorizonV11() {
     const listeners15=new AbortController();
     const buzz=life15({settings,session,audio,input,state:()=>state,club,loseFocus,signal:listeners15.signal,studio,replay});
     const touch=mobile15?new TouchControls({$,input,settings,actions,club,signal:listeners15.signal,state:()=>state,pause:loseFocus}):null;
+    const online=new Online({$,settings,audio,signal:listeners15.signal,state:()=>state,toast:m=>hud.showToast(m),
+      start:startOnline,green:greenOnline,arrive:arriveOnline,finished:closeOnline});
+    settings.onChange((all,patch)=>{
+      if(online.me&&(patch.modelId||patch.paintFinish||patch.wheelId!==undefined||patch.resetAll))online.send({t:'perfil',...online.profile()});
+    });
     // Carrega o mapa selecionado inicialmente para já exibir o carro 3D real no menu!
     loadMap(settings.get('selectedMap'));
     syncSettingsUI();
@@ -18205,7 +18717,7 @@ function startHorizonV11() {
     showLoading(!engine.ready);
 
     studio.sync();
-    if(location.hash==='#test') window.lab={touch,actions,replay,studio,gloss,engine,get car(){return car},physics,session,particles,settings,chaseCam,input,sky,overlay,get ghost(){return ghost},audio,club,get shadow(){return shadow},ghosts,traffic,get duel(){return duel},get rival(){return rival},launch,
+    if(location.hash==='#test') window.lab={online,get race(){return race},touch,actions,replay,studio,gloss,engine,get car(){return car},physics,session,particles,settings,chaseCam,input,sky,overlay,get ghost(){return ghost},audio,club,get shadow(){return shadow},ghosts,traffic,get duel(){return duel},get rival(){return rival},launch,
       get loading(){return loading},pov,
       tools:{VehiclePhysics,RacePath,BotDriver,DuelRace,BOT_LEVELS,FLEET,LapGhost,Traffic,TRAFFIC_LEVELS,GT_ENGINES,contactBody,carContact,applyCarImpact},get world(){return activeWorld},get state(){return state},setState,loadMap};
     const guide=$('guide');
@@ -18249,6 +18761,10 @@ function startHorizonV11() {
           $('prep15').lastElementChild.value=10+86*(1-engine.warmup.queue.length/Math.max(1,engine.total15));lastNow=now;return;
         }
         if(loading)showLoading(false);
+        if(race){
+          if(!race.told){race.told=true;online.send({t:'pronto',corrida:race.msg.corrida});}
+          if(state!=='espera')online.pose(now,physics.getTelemetry());
+        }
         finishChores();
         input.pollPad(state);touch?.update(Math.max(0,(now-lastNow)/1000),club.drive?club.vehicle:physics);
         if(state==='photo'){lastNow=now;studio.frame();engine.render();return}
@@ -18279,7 +18795,7 @@ function startHorizonV11() {
         }
         if(state==='countdown') {
           // Uma trava de carregamento não pode engolir os três segundos da contagem.
-          if(overlay.advance(Math.min(wallDt,.2),activeWorld,audio)) {
+          if(overlay.advance(race?Math.max(0,overlay.remaining+race.clock/1000):Math.min(wallDt,.2),activeWorld,audio)) {
             setState('playing');
             lastNow=now;
             rawDt=0;
@@ -18290,6 +18806,7 @@ function startHorizonV11() {
             activeWorld.update(t.x,t.z,rawDt);
             audio.update(t,true,rawDt,activeWorld.crowdLevel);
             if(duel)hearRival(t,duel.car.getTelemetry());
+            if(race){race.frame(rawDt,t);hearNearest(t);online.labels(engine.camera);}
             engine.render();
             return;
           }
@@ -18306,6 +18823,7 @@ function startHorizonV11() {
               session.stepDrift(stepTime,physics,activeWorld);
               const point=activeWorld.queryTrack(physics.x,physics.z,tickTrack);
               if(duel&&duel.step(stepTime,point))finish={kind:'race'};
+              if(race&&race.step(stepTime,point,accumulator-stepTime))finish={kind:'online'};
               const sample=physics.getTelemetry();
               session.updateCircuit(stepTime,sample,point);
               replay.record(sample,duel?.car.getTelemetry());
@@ -18345,6 +18863,10 @@ function startHorizonV11() {
             const r=hud.rivalPose=duel.pose(alpha);
             rival.updateFromTelemetry(r);hearRival(visual,r);
           }
+          if(race){
+            race.frame(rawDt,visual);hearNearest(visual);
+            hud.onlinePoses=race.rivals.filter(r=>r.car.root.visible).map(r=>({x:r.tel.x,z:r.tel.z,color:r.color}));
+          }
           if(traffic.active){
             traffic.draw((1-alpha)*stepTime);
             for(const pass of traffic.passes)audio.passBy(pass.side,pass.near*Math.min(1,pass.speed/80)*(.7+.12*pass.size));
@@ -18363,8 +18885,8 @@ function startHorizonV11() {
           } else {
             var tq = activeWorld.queryTrack(tel.x, tel.z);
             zoneName = 'CIRCUITO '+activeWorld.title.toUpperCase();
-            const show=settings.get('ghostEnabled') && ghost.best && !duel;
-            $('duelHud').hidden=!duel;
+            const show=settings.get('ghostEnabled') && ghost.best && !duel && !race;
+            $('duelHud').hidden=!duel&&!race;
             hud.ghostPose=show ? ghost.sample(Math.max(0,session.currentLapMs-(1-alpha)*stepTime*1000)) : null;
             if(hud.ghostPose)ensureShadow();
             $('ghostHud').hidden=!show;
@@ -18376,10 +18898,11 @@ function startHorizonV11() {
 
           chaseCam.update(rawDt, visual, input.consumeCameraDeltas(), 'playing', preset.cameraShake, activeWorld);
           if(shadow)shadow.show(hud.ghostPose,visual,engine.camera);
+          if(race)online.labels(engine.camera);
           audio.update(tel, true, rawDt,activeWorld.crowdLevel);
 
           updateGuide(tel,activeMapId==='circuit'?tq:null);
-          hudInfo.duel = duel;
+          hudInfo.duel = duel||race;
           hudInfo.zoneName = zoneName;
           hudInfo.cameraName = chaseCam.getPreset().name;
           hudInfo.fps = fps;
@@ -18392,8 +18915,10 @@ function startHorizonV11() {
           hudInfo.speedEffect = settings.get('speedEffect');
           hud.update(activeDt, tel, session, hudInfo);
           studio.radar(visual,duel,rival,traffic);
-          if(!finish)showGate(tel);
-          if(finish) {
+          if(!finish&&!race)showGate(tel);
+          if(finish?.kind==='online'){
+            online.crossed();arriveOnline();lastNow=now;audio.update(tel,false,rawDt);
+          }else if(finish) {
             session.flushSave();
             setState('result');
             lastNow=now;
@@ -18413,6 +18938,12 @@ function startHorizonV11() {
           }
           chaseCam.update(rawDt, mtel, input.consumeCameraDeltas(), 'menu', 0, activeWorld);
           audio.update(mtel, false, rawDt);
+        } else if (state === 'espera' && race) {
+          const t=physics.getTelemetry();
+          race.frame(rawDt,t);
+          chaseCam.update(rawDt,t,input.consumeCameraDeltas(),'playing',0,activeWorld);
+          sky.update(t.x,t.y,t.z,rawDt);activeWorld.update(t.x,t.z,rawDt);
+          audio.update(t,false,rawDt);
         } else {
           input.consumeCameraDeltas();
           audio.update(physics.getTelemetry(), false, rawDt);
@@ -18443,7 +18974,7 @@ function startHorizonV11() {
         audio.dispose();
         particles.dispose();
         if(shadow)shadow.dispose();
-        traffic.dispose();rivals.forEach(c=>c.dispose());
+        traffic.dispose();rivals.forEach(c=>c.dispose());guests.forEach(c=>c.dispose());
         if (activeWorld) activeWorld.dispose();
         pov.dispose();cars.forEach(c=>c.dispose());
         gloss.dispose();sky.dispose();

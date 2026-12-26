@@ -1,0 +1,10 @@
+{
+  // Servidor das corridas online. A Cloudflare publica com "npx wrangler deploy".
+  // O mesmo endereço também entrega o jogo.
+  "name": "horizon",
+  "main": "servidor/sala.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "JOGO", "run_worker_first": ["/sala/*"] },
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }]
+}
