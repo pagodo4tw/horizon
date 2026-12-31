@@ -1283,6 +1283,14 @@ body:not(.phone) #hud #dash13 .tacho,.phone #hud #dash13 .tacho{height:8px;backg
 .phone #lightingButtons{display:grid;grid-template-columns:repeat(2,minmax(80px,1fr))}
 .phone #tourMeter{font-variant-numeric:tabular-nums;white-space:nowrap}
 
+/* Safari com a barra de abas aberta deixa pouca altura. */
+@media(max-height:340px){
+ .phone #startMenu #garage13{top:calc(var(--t) + 47px)}
+ .phone #startMenu :is(.label13,.stats13,#colorName){display:none}
+ .phone #startMenu #modelName{margin:0 0 4px}
+ .phone #startMenu .step13{margin:0}
+ .phone #startMenu #colors13{width:352px;flex-wrap:nowrap}
+}
 /* Corrida online */
 #clubShortcuts #toOnline svg{stroke:#ffca51}
 #clubShortcuts #toOnline.live{border-color:#6ef4a8;color:#baffd8}
@@ -20932,16 +20940,27 @@ if(/^https?:$/.test(location.protocol)&&location.pathname.match(/(\/|\/index\.ht
     const node=document.getElementById('offline15');node.hidden=false;node.textContent=msg;
     clearTimeout(node.timer);node.timer=setTimeout(()=>node.hidden=true,4500);
   };
+  // Versão nova: recarrega sozinho, mas só parado no menu e fora de uma sala.
+  const had=!!navigator.serviceWorker.controller;let swapping=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+   if(!had||swapping)return;swapping=true;
+   const swap=()=>{
+    const free=document.body.dataset.state==='menu'&&document.getElementById('online').hidden&&
+     !document.getElementById('toOnline').classList.contains('live')&&!document.querySelector('dialog[open]')&&
+     document.getElementById('settingsMenu').style.display!=='flex';
+    if(!free)return false;
+    clearInterval(timer);location.reload();return true;
+   };
+   const timer=setInterval(swap,1500);
+   if(!swap())note('Atualização pronta. Ela entra quando você voltar ao menu.');
+  });
   navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
-   const waiting=()=>note('Atualização pronta. Feche todas as janelas do jogo e abra de novo.');
-   if(reg.waiting)waiting();
-   reg.addEventListener('updatefound',()=>{
-    const next=reg.installing;
-    next?.addEventListener('statechange',()=>{if(next.state==='installed'&&navigator.serviceWorker.controller)waiting()});
-   });
+   const look=()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})};
+   if(had)look();
+   document.addEventListener('visibilitychange',look);
    return navigator.serviceWorker.ready;
   }).then(reg=>{
-    if(!reg.waiting)note('Disponível offline');
+    if(!swapping)note('Disponível offline');
   }).catch(()=>note('Sem cópia offline. Verifique a conexão e reabra o jogo.'));
  }
 }
