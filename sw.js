@@ -1,6 +1,6 @@
 // Guarda o jogo inteiro no aparelho para abrir sem internet.
 // Uma versão nova só entra depois de fechar todas as janelas do jogo.
-const PREFIXO='horizon-sunset-run-',CACHE=PREFIXO+'67dcf626d691';
+const PREFIXO='horizon-sunset-run-',CACHE=PREFIXO+'782b381b3ac3';
 const ARQUIVOS=["./", "index.html", "app.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ARQUIVOS.map(u=>new Request(u,{cache:'reload'}))))));
